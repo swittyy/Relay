@@ -1,0 +1,33 @@
+.header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.header__row { display: flex; align-items: center; gap: .5rem; min-height: 4.25rem; position: relative; }
+.logo { display: inline-flex; align-items: center; gap: .55rem; font: 600 1.15rem var(--display); text-decoration: none; min-height: 2.75rem; }
+.logo__line { fill: none; stroke: var(--signal); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.logo__lamp { fill: var(--lamp); }
+.header .logo { margin-right: auto; }
+.icon-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: .5rem;
+  background: transparent; color: var(--ink); cursor: pointer; }
+.icon-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.icon-btn .fill { fill: currentColor; stroke: none; }
+.icon-btn:hover { background: var(--surface); }
+.menu { display: flex; align-items: center; gap: 1.5rem; }
+.nav { display: flex; gap: 1.5rem; }
+.nav a { display: inline-block; padding-block: .6rem; text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--ink); text-decoration: underline; }
+.menu__auth { display: flex; gap: .5rem; }
+.theme-toggle { order: 2; }
+.menu-toggle { display: none; order: 3; }
+@media (max-width: 62rem) {
+  .js .menu-toggle { display: grid; }
+  .menu { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .nav { flex-direction: column; gap: 0; }
+  .nav a { display: block; font-size: 1.125rem; color: var(--ink); }
+  .menu__auth > * { flex: 1; }
+  .js .menu { position: absolute; top: 100%; inset-inline: calc(-1 * var(--gap)); padding: 1rem var(--gap) 1.5rem;
+    background: var(--paper); border-bottom: 1px solid var(--rule); max-height: calc(100dvh - 4.25rem); overflow-y: auto;
+    visibility: hidden; opacity: 0; transform: translateY(-.5rem);
+    transition: opacity .2s, transform .25s var(--ease), visibility .2s; }
+  .js .menu[data-open] { visibility: visible; opacity: 1; transform: none; }
+  /* без JavaScript меню остаётся обычным блоком под логотипом */
+  html:not(.js) .header { position: static; }
+  html:not(.js) .header__row { flex-direction: column; align-items: stretch; padding-bottom: 1rem; }
+}

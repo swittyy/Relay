@@ -1,0 +1,25 @@
+.hero { padding-block: clamp(2.5rem, 7vw, 6rem) var(--space); }
+.status { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.25rem; font-weight: 500; }
+.status span { width: .6rem; height: .6rem; border-radius: 50%; background: var(--lamp); }
+.hero h1 { max-width: 14ch; }
+.hero__intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.75rem var(--gap); margin-top: 1.75rem; }
+
+.line { margin-top: clamp(3rem, 7vw, 5rem); background: var(--surface); border-radius: 1.25rem; padding: clamp(1.25rem, 4vw, 2.5rem); }
+.line__hint { color: var(--muted); font-size: .95rem; }
+.line__track { position: relative; margin-block: 1.5rem; }
+.line__track::before { content: ''; position: absolute; top: 1.25rem; inset-inline: calc(100% / 6); height: 3px; background: var(--rule); }
+.line__signal { position: absolute; top: calc(1.25rem - 1px); left: calc(100% / 6); height: 5px; border-radius: 3px; background: var(--signal);
+  width: calc(var(--pos) * 100% / 3); transition: width .6s var(--ease); }
+.line__stations { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
+.station { display: flex; flex-direction: column; align-items: center; gap: .6rem; width: 100%; border: 0; padding: 0;
+  background: none; color: var(--muted); font: 500 clamp(.95rem, 2.4vw, 1.5rem) var(--display); cursor: pointer; }
+.station__lamp { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--surface); border: 3px solid var(--rule);
+  transition: border-color .3s, box-shadow .3s; }
+.station:hover, .station[aria-pressed='true'] { color: var(--ink); }
+.station:hover .station__lamp { border-color: var(--signal); }
+.station[aria-pressed='true'] .station__lamp { border-color: var(--signal); box-shadow: inset 0 0 0 7px var(--surface), inset 0 0 0 20px var(--lamp); }
+.line__readout { display: grid; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+.line__readout p { grid-area: 1 / 1; transition: opacity .35s; }
+.line__readout p[data-off] { visibility: hidden; opacity: 0; }
+html:not(.js) .line__readout { gap: .75rem; }
+html:not(.js) .line__readout p { grid-area: auto; visibility: visible; opacity: 1; }

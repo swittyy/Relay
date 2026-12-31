@@ -1,0 +1,19 @@
+/* light-dark(): одна таблица цветов для обеих тем */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#eef1f5, #101728);
+  --surface: light-dark(#ffffff, #19223a);
+  --ink: light-dark(#121a2e, #e9edf7);
+  --muted: light-dark(#4b566e, #a9b4cc);
+  --rule: light-dark(#c9d0dc, #2e3a58);
+  --signal: light-dark(#2743e8, #93a5ff);
+  --on-signal: light-dark(#ffffff, #0c1330);
+  --lamp: light-dark(#d98a00, #ffbe3d);
+  --font: 'Onest Variable', system-ui, sans-serif;
+  --display: 'Unbounded Variable', var(--font);
+  --gap: clamp(1.25rem, 4vw, 3rem);
+  --space: clamp(4.5rem, 10vw, 8rem);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
