@@ -1,8 +1,7 @@
 .header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .header__row { display: flex; align-items: center; gap: .5rem; min-height: 4.25rem; position: relative; }
 .logo { display: inline-flex; align-items: center; gap: .55rem; font: 600 1.15rem var(--display); text-decoration: none; min-height: 2.75rem; }
-.logo__line { fill: none; stroke: var(--signal); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.logo__lamp { fill: var(--lamp); }
+.logo img { display: block; width: 2rem; height: 2rem; border-radius: .45rem; }
 .header .logo { margin-right: auto; }
 .icon-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: .5rem;
   background: transparent; color: var(--ink); cursor: pointer; }
